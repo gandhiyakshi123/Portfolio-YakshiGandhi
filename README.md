@@ -42,14 +42,18 @@ and `src/pages/index.astro`; global styles are in `src/styles/global.css`.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which installs
-dependencies, builds the site, and deploys `dist/` to GitHub Pages with
-`actions/deploy-pages`.
+The deployment workflow is included at `docs/deploy-workflow.yml`. It
+installs dependencies, builds the site, and deploys `dist/` to GitHub Pages
+with `actions/deploy-pages`. It lives in `docs/` because the automation that
+rebuilt this site does not have permission to write workflow files.
 
-One-time setup in the repository settings:
+One-time setup:
 
-1. Go to **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+1. In GitHub, create the file `.github/workflows/deploy.yml` and paste in the
+   contents of `docs/deploy-workflow.yml` (or rename/move that file to
+   `.github/workflows/deploy.yml`).
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
 After that, every push to `main` publishes automatically. The Astro
 `site`/`base` values in `astro.config.mjs` are already set for
