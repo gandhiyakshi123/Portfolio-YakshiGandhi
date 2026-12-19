@@ -76,3 +76,40 @@ a{
 a:hover{
   color: #3e634b;
 }
+
+/* Responsive layout: readable heading, wrapping form/info columns. */
+h2 {
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+}
+
+.contactPage {
+  width: 100%;
+}
+
+.contactInfo a {
+  overflow-wrap: anywhere;
+}
+
+.formContent .form-control {
+  min-height: 44px;
+}
+
+.formContent button {
+  min-height: 44px;
+}
+
+@media (max-width: 768px) {
+  .contactPage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .contactInfo {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+}
