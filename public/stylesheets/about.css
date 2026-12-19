@@ -133,3 +133,66 @@ h3{
   border-bottom: 1px solid black;
   font-family: 'Libre Baskerville', serif;
 }
+
+/* Responsive layout: readable text sizes and wrapping skill rows. */
+.columnRight h1 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.columnRight p,
+.resume p {
+  font-size: clamp(0.95rem, 1vw, 1.05rem);
+}
+
+.intro2,
+.intro3 {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  section {
+    margin: 12px;
+  }
+
+  .intro1 {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    margin: 0;
+    gap: 16px;
+  }
+
+  .columnLeft {
+    text-align: center;
+  }
+
+  .columnLeft img {
+    width: min(70%, 320px);
+  }
+
+  .child {
+    flex: 1 1 72px;
+    max-width: 110px;
+    margin: 8px;
+  }
+
+  .child img,
+  .child img:hover {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .child p {
+    font-size: 0.875rem;
+    overflow-wrap: break-word;
+  }
+
+  .btn-default {
+    display: inline-block;
+    min-height: 44px;
+  }
+}
